@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="classic">
+<html lang="pt-BR" data-theme="classic" data-chapter-pages="https://bbl.arguskepheus.com.br/">
 <head>
   <meta charset="utf-8">
+  <script src="assets/appearance.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Leitura bíblica multilíngue — Bíblia Argus Kepheus.">
+  <meta name="description" content="Leia a Bíblia Argus Kepheus em português, espanhol e inglês, com leitura paralela, navegação por livro e capítulo e sem anúncios.">
   <meta name="theme-color" content="#FAF9F6">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bíblia Argus Kepheus">
+  <meta property="og:title" content="Bíblia Argus Kepheus — Leitura bíblica em paralelo">
   <meta property="og:site_name" content="Bíblia Argus Kepheus">
-  <meta property="og:description" content="Leitura bíblica multilíngue — Bíblia Argus Kepheus.">
+  <meta property="og:description" content="Leia a Bíblia Argus Kepheus em português, espanhol e inglês, com leitura paralela, navegação por livro e capítulo e sem anúncios.">
   <meta property="og:url" content="https://bbl.arguskepheus.com.br/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://bbl.arguskepheus.com.br/og-ichthys-v2.png">
@@ -18,16 +19,66 @@
   <meta property="og:image:height" content="438">
   <meta property="og:image:alt" content="Disquete preto com símbolo Ichthys.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Bíblia Argus Kepheus">
-  <meta name="twitter:description" content="Leitura bíblica multilíngue — Bíblia Argus Kepheus.">
+  <meta name="twitter:title" content="Bíblia Argus Kepheus — Leitura bíblica em paralelo">
+  <meta name="twitter:description" content="Leia a Bíblia Argus Kepheus em português, espanhol e inglês, com leitura paralela, navegação por livro e capítulo e sem anúncios.">
   <meta name="twitter:image" content="https://bbl.arguskepheus.com.br/og-ichthys-v2.png">
   <meta name="twitter:image:alt" content="Disquete preto com símbolo Ichthys.">
   <link rel="canonical" href="https://bbl.arguskepheus.com.br/">
+  <script id="site-structured-data" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.arguskepheus.com.br/#organization",
+      "name": "Argus Kepheus",
+      "url": "https://www.arguskepheus.com.br/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://bbl.arguskepheus.com.br/#website",
+      "url": "https://bbl.arguskepheus.com.br/",
+      "name": "Bíblia Argus Kepheus",
+      "description": "Leia a Bíblia Argus Kepheus em português, espanhol e inglês, com leitura paralela, navegação por livro e capítulo e sem anúncios.",
+      "inLanguage": [
+        "pt-BR",
+        "es",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://www.arguskepheus.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://bbl.arguskepheus.com.br/#webpage",
+      "url": "https://bbl.arguskepheus.com.br/",
+      "name": "Bíblia Argus Kepheus — Leitura bíblica em paralelo",
+      "description": "Leia a Bíblia Argus Kepheus em português, espanhol e inglês, com leitura paralela, navegação por livro e capítulo e sem anúncios.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://bbl.arguskepheus.com.br/#website"
+      },
+      "publisher": {
+        "@id": "https://www.arguskepheus.com.br/#organization"
+      }
+    }
+  ]
+}
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="modulepreload" href="assets/preferences.js">
+  <link rel="modulepreload" href="assets/reference.js">
+  <link rel="modulepreload" href="assets/jsonCache.js">
+  <link rel="modulepreload" href="assets/parallelLayout.js">
+  <link rel="modulepreload" href="assets/wordsOfJesus.js">
+  <link rel="modulepreload" href="assets/footnotes.js">
+  <link rel="modulepreload" href="assets/readingPosition.js">
+  <link rel="modulepreload" href="assets/routing.js">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
-  <title>Bíblia Argus Kepheus</title>
+  <title>Bíblia Argus Kepheus — Leitura bíblica em paralelo</title>
 </head>
 <body>
   <a id="skip-link" class="skip-link" href="#main-content" data-i18n="skip">Pular para o conteúdo principal</a>
@@ -70,6 +121,16 @@
     </div>
   </header>
 
+  <form id="reference-panel" class="reference-panel" role="search" novalidate hidden>
+    <label for="reference-input" data-i18n="searchReference">Ir para uma passagem</label>
+    <div class="reference-row">
+      <input id="reference-input" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" maxlength="60" data-i18n-placeholder="searchPlaceholder" placeholder="João 3:16" aria-describedby="reference-message">
+      <button type="submit" class="small-button" data-i18n="searchGo">Ir</button>
+    </div>
+    <p id="reference-message" class="reference-message" role="status"></p>
+    <div id="reference-choices" class="reference-choices"></div>
+  </form>
+
   <main id="main-content" tabindex="-1">
     <section id="home-view" class="home-view" hidden>
       <div class="hero">
@@ -101,6 +162,7 @@
           <p id="chapter-title" class="chapter-title"></p>
         </div>
         <div id="reader" class="scripture-grid" tabindex="-1"></div>
+        <nav id="chapter-links" class="chapter-links" data-i18n-aria="chapterNav" aria-label="Navegação entre capítulos"></nav>
       </div>
     </section>
 
@@ -119,12 +181,24 @@
         <path d="M5 9v12h14V9M10 21v-7h4v7"></path>
       </svg>
     </a>
+    <button id="reference-toggle" class="reference-toggle" type="button" data-i18n-aria="searchReference" data-i18n-title="searchReference" aria-label="Ir para uma passagem" title="Ir para uma passagem" aria-expanded="false" aria-controls="reference-panel">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5"></circle>
+        <path d="m15.5 15.5 5 5"></path>
+      </svg>
+    </button>
+    <button id="text-size-toggle" class="text-size-toggle" type="button" data-i18n-aria="scriptureFontSize" data-i18n-title="scriptureFontSize" aria-label="Tamanho do texto bíblico" title="Tamanho do texto bíblico" aria-expanded="false" aria-controls="reading-tools" hidden><span aria-hidden="true"><span class="text-size-large">A</span><span class="text-size-small">a</span></span></button>
     <div id="reading-tools" class="scripture-font-control" hidden>
       <span class="font-range-mark" aria-hidden="true">−</span>
       <input id="font-size-slider" class="font-size-slider" type="range" min="-100" max="100" step="10" value="0"
         data-i18n-aria="scriptureFontSize" data-i18n-title="scriptureFontSize"
         aria-label="Tamanho do texto bíblico" aria-valuetext="20px" title="Tamanho do texto bíblico" aria-controls="reader">
       <span class="font-range-mark" aria-hidden="true">+</span>
+    </div>
+    <div id="verse-actions" class="verse-actions" role="group" aria-labelledby="verse-actions-label" hidden>
+      <strong id="verse-actions-label"></strong>
+      <button id="copy-verse-link" type="button" class="small-button" data-i18n="copyLink">Copiar link</button>
+      <button id="clear-verse" type="button" class="small-button" data-i18n-aria="close" aria-label="Fechar"><span aria-hidden="true">×</span></button>
     </div>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" data-i18n-aria="toggleTheme" data-i18n-title="toggleTheme" aria-label="Alternar modo escuro" title="Alternar modo escuro">
       <svg class="theme-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">

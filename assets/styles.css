@@ -23,6 +23,7 @@
   --words-of-jesus: #9A282C;
   --words-of-jehovah: #245A8D;
   --words-of-ambiguity: #75449A;
+  --verse-marked: #EFECE4;
   --selection: #D6D4CE;
   --scripture-font-size: 20px;
   --reading-tools-space: calc(5.5rem + env(safe-area-inset-bottom, 0px));
@@ -47,6 +48,7 @@
   --words-of-jesus: #E58B8E;
   --words-of-jehovah: #8CBCE8;
   --words-of-ambiguity: #C6A2E8;
+  --verse-marked: #232323;
   --selection: #343434;
 }
 * { box-sizing: border-box; }
@@ -74,8 +76,8 @@ button, select { font-family: inherit; }
 .site-switchers { display: flex; justify-content: flex-end; align-items: center; flex-wrap: nowrap; gap: .5rem; }
 .switcher-label { display: inline-flex; align-items: center; }
 .compact-select { width: 4.5rem; }
-.scripture-font-control, .chapter-button, .home-link, .theme-toggle { border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); color: var(--text); box-shadow: 0 .15rem .45rem var(--shadow); }
-.scripture-font-control { flex: 1 1 9rem; min-width: 0; max-width: 12rem; min-height: 40px; display: inline-flex; align-items: center; gap: .25rem; padding: 0 .5rem; overflow: visible; }
+.scripture-font-control, .chapter-button, .home-link, .theme-toggle, .text-size-toggle, .reference-toggle { border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); color: var(--text); box-shadow: 0 .15rem .45rem var(--shadow); }
+.scripture-font-control { position: absolute; left: 50%; bottom: calc(100% + .5rem); transform: translateX(-50%); width: min(18rem, 100%); min-height: 48px; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; overflow: visible; }
 .font-range-mark { color: var(--text-soft); font-size: .85rem; line-height: 1; user-select: none; }
 .font-size-slider { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; width: 100%; height: 40px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); cursor: pointer; }
 .font-size-slider::-webkit-slider-runnable-track { height: 3px; border-radius: 999px; background: var(--border-strong); }
@@ -84,7 +86,7 @@ button, select { font-family: inherit; }
 .font-size-slider::-moz-range-thumb { width: 18px; height: 24px; border: 1px solid var(--border-strong); border-radius: 2px; background: var(--surface-muted); box-shadow: 0 .08rem .2rem var(--shadow); }
 .font-size-slider:hover::-webkit-slider-thumb { background: var(--bg); }
 .font-size-slider:hover::-moz-range-thumb { background: var(--bg); }
-.chapter-button:hover, .home-link:hover, .theme-toggle:hover { background: var(--surface-muted); }
+.chapter-button:hover, .home-link:hover, .theme-toggle:hover, .text-size-toggle:hover, .text-size-toggle[aria-expanded="true"], .reference-toggle:hover, .reference-toggle[aria-expanded="true"] { background: var(--surface-muted); }
 .theme-sun { display: none; }
 :root[data-theme="classic-dark"] .theme-moon { display: none; }
 :root[data-theme="classic-dark"] .theme-sun { display: block; }
@@ -113,9 +115,13 @@ main { min-height: calc(100vh - 126px); }
 .book-index > h1 { font-size: 2rem; font-weight: 500; margin-top: 0; }
 .testament-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
 .testament-grid h2 { color: var(--text-soft); font-size: 1.17em; font-weight: 500; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
-.book-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem 1rem; }
+.book-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem 1rem; grid-auto-flow: row dense; }
 .book-link { border: 0; background: transparent; color: var(--text); padding: .35rem .15rem; text-align: left; cursor: pointer; border-bottom: 1px dotted transparent; }
 .book-link:hover { color: var(--primary); border-bottom-color: var(--border); }
+.book-link[aria-expanded="true"] { border-bottom: 1px solid var(--border-strong); font-weight: 700; }
+.index-chapters { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: .3rem; margin: .3rem 0 .9rem; padding: .6rem; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); }
+.index-chapter { min-height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: 3px; background: var(--bg); color: var(--text); text-decoration: none; }
+.index-chapter:hover { background: var(--surface-muted); }
 .reading-shell { max-width: 1520px; margin: 0 auto; }
 .reader-view:not(.parallel-active) .reading-shell { max-width: 850px; }
 .reader-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
@@ -125,7 +131,7 @@ main { min-height: calc(100vh - 126px); }
 .scripture-grid[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scripture-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .scripture-column { min-width: 0; background: var(--reader-bg); border: 1px solid var(--border); box-shadow: 0 2px 8px var(--shadow); padding: clamp(1.5rem, 4vw, 3.5rem); min-height: 50vh; }
-.scripture-grid[data-columns="1"] .scripture-column { padding: clamp(1.75rem, 6vw, 4.75rem); }
+.scripture-grid[data-columns="1"] .scripture-column { padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1.75rem, 6vw, 4.75rem); }
 .scripture-column-header { display:flex; justify-content:space-between; gap:.75rem; align-items:baseline; padding-bottom:.75rem; margin-bottom:1.3rem; border-bottom:1px solid var(--border); color:var(--text-soft); }
 .scripture-column-header strong { color:var(--text); font-weight:500; }
 .scripture-lang-badge { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; }
@@ -140,11 +146,20 @@ main { min-height: calc(100vh - 126px); }
 .edition-note-details[open] summary { margin-bottom: .45rem; }
 .edition-note-chronology, .edition-note-rights { margin-left: 1rem; }
 .edition-note-rights { max-width: 44rem; }
+.chapter-links { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; }
+.chapter-links a { display: inline-block; line-height: 44px; }
+.chapter-links a[rel="prev"]::before { content: "←\00a0"; }
+.chapter-links a[rel="next"] { margin-left: auto; }
+.chapter-links a[rel="next"]::after { content: "\00a0→"; }
+a.book-link { display: block; text-decoration: none; }
 .scripture-body { font-size: var(--scripture-font-size); line-height: 1.72; text-rendering: optimizeLegibility; }
 .scripture-prose { margin: 0; }
 .scripture-verse { margin: 0 0 1.05em; text-align: left; hyphens: none; }
 .scripture-continuation { margin: 0 0 .7em; text-align: left; hyphens: none; }
-.verse-number { vertical-align: super; font-size: .62em; line-height: 0; color: var(--verse); margin-right: .18em; font-variant-numeric: oldstyle-nums; user-select: none; }
+.verse-number { position: relative; cursor: pointer; vertical-align: super; font-size: .62em; line-height: 0; color: var(--verse); margin-right: .18em; font-variant-numeric: oldstyle-nums; user-select: none; }
+.verse-number::after { content: ""; position: absolute; inset: -14px -4px -14px -14px; }
+.verse-number:hover { color: var(--text); }
+.verse-marked { background: var(--verse-marked); box-shadow: -.4rem 0 0 var(--verse-marked), .4rem 0 0 var(--verse-marked); }
 .section-heading { font-size: 1.22em; text-align: center; font-variant: small-caps; letter-spacing: .035em; font-weight: 500; margin: 2.1em 0 .8em; color: var(--text-soft); }
 .poetry { margin: 0 0 .85em 1.5em; }
 .poetry.q2, .poetry.q3 { margin-left: 3em; }
@@ -157,9 +172,33 @@ main { min-height: calc(100vh - 126px); }
 .jehovah-words { color: var(--words-of-jehovah); }
 .ambiguous-words { color: var(--words-of-ambiguity); }
 .source-note, .cross-reference { display: none; }
+.footnote-mark { position: relative; padding: 0 .12em; border: 0; background: none; color: var(--link); font: inherit; font-size: .68em; line-height: 1; vertical-align: super; cursor: pointer; user-select: none; }
+.footnote-mark::before { content: attr(data-note); text-decoration: underline; text-underline-offset: .12em; }
+.footnote-mark::after { content: ""; position: absolute; inset: -16px -14px; }
+.footnotes { margin: 0 0 1.2rem; padding-bottom: .9rem; border-bottom: 1px solid var(--border); font-size: max(.95rem, calc(var(--scripture-font-size) * .8)); line-height: 1.5; }
+.footnote-list { list-style: none; margin: 0; padding: 0; }
+.footnote-list li { padding: .4rem 0; }
+.footnote-list strong { color: var(--text); font-weight: 500; }
+.footnote-back { display: inline-block; min-width: 44px; min-height: 44px; line-height: 44px; margin: -10px 0; padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .15em; cursor: pointer; }
+.reference-panel { position: fixed; z-index: 95; top: calc(64px + .5rem); left: .5rem; right: .5rem; max-width: 26rem; max-height: calc(100dvh - 5rem); overflow-y: auto; margin-inline: auto; padding: .9rem 1rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); box-shadow: 0 .35rem 1rem var(--shadow); }
+.reference-panel label { display: block; margin-bottom: .45rem; font-weight: 700; }
+.reference-row { display: flex; gap: .5rem; }
+.reference-row input { flex: 1; min-width: 0; height: 44px; padding: 0 .65rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--bg); color: var(--text); font: inherit; }
+.reference-row input::placeholder { color: var(--text-soft); opacity: 1; }
+.reference-row .small-button { min-width: 3.5rem; }
+.reference-message { margin: .6rem 0 0; font-size: .92rem; line-height: 1.4; }
+.reference-message:empty, .reference-choices:empty { display: none; }
+.reference-choices { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.verse-actions { position: absolute; left: 50%; bottom: calc(100% + .5rem); transform: translateX(-50%); width: max-content; max-width: 100%; display: flex; align-items: center; gap: .5rem; padding: .3rem .3rem .3rem .8rem; border: 1px solid var(--border-strong); border-radius: 3px; background: var(--surface); box-shadow: 0 .15rem .45rem var(--shadow); }
+.verse-actions strong { font-weight: 500; line-height: 1.2; }
+.verse-actions .small-button { flex: none; min-width: 44px; }
 .chapter-nav { position: fixed; z-index: 90; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); left: max(.5rem, env(safe-area-inset-left, 0px)); right: max(.5rem, env(safe-area-inset-right, 0px)); width: auto; max-width: 30rem; margin-inline: auto; display: flex; align-items: center; justify-content: center; gap: .375rem; pointer-events: none; }
 .chapter-nav > * { pointer-events: auto; }
-.chapter-button, .home-link, .theme-toggle { flex: 0 0 40px; width: 40px; height: 40px; min-height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer; }
+.chapter-nav { transition: transform .2s ease; }
+.chapter-nav.is-retracted { transform: translateY(calc(100% + 2rem + env(safe-area-inset-bottom, 0px))); }
+.chapter-button, .home-link, .theme-toggle, .text-size-toggle, .reference-toggle { flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer; }
+.text-size-large { font-size: 1.25rem; }
+.text-size-small { font-size: .9rem; }
 .chapter-icon { font-size: .95rem; line-height: 1; }
 .chapter-button:disabled { color: var(--text-soft); cursor: not-allowed; background: var(--surface); }
 .error-view { text-align: center; }
@@ -169,18 +208,24 @@ main { min-height: calc(100vh - 126px); }
 .site-footer a:focus-visible { outline-color: currentColor; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .site-header :focus-visible { outline-color: var(--text); }
+.quiet-focus:focus-visible { outline: none; }
+.scripture-grid[data-columns="1"] .scripture-column-header { display: none; }
 @media (max-width: 720px) {
   body, button, select { font-size: 16px; }
   .testament-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .book-grid { grid-template-columns: 1fr 1fr; }
-  .reader-heading { display: block; }
-  .chapter-title { margin-top: .75rem; }
+  .reader-view { padding-top: 1rem; }
+  .reader-heading { align-items: baseline; padding-bottom: .6rem; margin-bottom: 1rem; }
+  .reader-heading .eyebrow { display: none; }
+  .reader-heading h1 { font-size: 1.75rem; }
+  .chapter-title { font-size: 1.1rem; }
+  .scripture-grid[data-columns="1"] .scripture-column { padding: 1.25rem; }
   .scripture-column { padding: 1.5rem 1.25rem; border-left: 0; border-right: 0; margin-left: -1.25rem; margin-right: -1.25rem; box-shadow: none; }
 }
 @media (max-width: 620px) {
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; position: relative; padding-inline: .5rem; gap: .5rem; }
   .reader-controls, .site-switchers { gap: .375rem; }
-  .chapter-control { flex-basis: 3.5rem; }
+  .chapter-control { flex-basis: 4.25rem; }
   .compact-select { width: 3.75rem; }
   .control-group select, .compact-select { padding-inline: .4rem; }
   .parallel-switcher { position: static; }
@@ -188,6 +233,7 @@ main { min-height: calc(100vh - 126px); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media (forced-colors: active) {
+  .verse-marked { outline: 1px solid Highlight; }
   :focus-visible { outline-color: Highlight; }
   .jesus-words, .melchizedek-words { text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: .15em; }
   .jehovah-words { text-decoration-line: underline; text-decoration-style: double; text-underline-offset: .15em; }
@@ -219,8 +265,9 @@ main { min-height: calc(100vh - 126px); }
 .parallel-aligned .scripture-column-footer { grid-row: -2 / -1; align-self: end; }
 .parallel-verse, .parallel-preface { display: flow-root; min-width: 0; overflow-wrap: anywhere; }
 @media print {
-  .site-header, .site-footer, .chapter-nav, .scripture-font-control { display:none !important; }
+  .site-header, .site-footer, .chapter-nav, .chapter-links, .reference-panel, .scripture-font-control { display:none !important; }
   body { padding-bottom: 0; }
+  .verse-marked { background: none; box-shadow: none; }
   .reader-view { max-width:none; padding:0; }
   .scripture-column { border:0; box-shadow:none; padding:0; }
   .parallel-aligned[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }

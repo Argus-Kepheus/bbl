@@ -78,10 +78,11 @@ export function restoreReadingPosition(container, position) {
   window.scrollTo({ top: Math.max(0, top), left: position.left, behavior: 'instant' });
 }
 
-export async function prepareReadingFonts(size) {
+const READING_FACES = ['normal 400', 'normal 700', 'italic 400', 'italic 700'];
+export async function prepareReadingFonts(size, faces = READING_FACES) {
   // Keep the old chapter visible while fonts/data load. Cached fonts resolve
   // immediately; restoration then happens in the same task as the DOM swap.
-  await Promise.all(['normal 400', 'normal 700', 'italic 400', 'italic 700'].map(face =>
+  await Promise.all(faces.map(face =>
     document.fonts.load(`${face} ${size}px "AK Computer Modern"`).catch(() => [])
   ));
 }
